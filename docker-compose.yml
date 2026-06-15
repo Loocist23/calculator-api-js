@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # Service principal : API avec lint + tests + serveur
+  api:
+    build: .
+    container_name: calculator-api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    command: sh -c "npm run lint && npm test && npm start"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
+
+  # Service dedie aux tests (Jest)
+  test:
+    build: .
+    container_name: calculator-api-test
+    command: npm test
+    volumes:
+      - .:/app
+      - /app/node_modules
+    profiles:
+      - test

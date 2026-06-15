@@ -1,0 +1,10 @@
+node_modules
+.git
+.gitignore
+coverage
+.idea
+Dockerfile
+docker-compose.yml
+ARCHITECTURE.md
+DOCUMENTATION.md
+README.md
