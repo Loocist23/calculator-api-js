@@ -20,5 +20,5 @@ RUN npm install
 # Port exposé
 EXPOSE 3000
 
-# Commande par défaut (peut être écrasée dans docker-compose)
-CMD ["npm", "start"]
+# Commande : lint + tests + démarrage (comme api-java)
+CMD ["sh", "-c", "npm run lint && npm test && npm start"]
